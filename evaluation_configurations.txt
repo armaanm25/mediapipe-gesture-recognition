@@ -1,0 +1,11 @@
+Configuration	        Current setting
+Model	                gesture_recognizer.task
+Confidence threshold	0.60
+STOP threshold	        2 consecutive frames
+GO threshold	        5 consecutive frames
+LIFT threshold	        8 consecutive frames
+LOWER threshold	        8 consecutive frames
+Command hold timeout	350 ms
+Tracking lost timeout	500 ms
+Target heartbeat	    20 Hz
+Camera	                Current MacBook test camera

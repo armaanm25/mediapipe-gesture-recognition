@@ -1,0 +1,5 @@
+STOP   ok 11/12 (95% lower bound 65%)  missed 0  wrong/FP 1  | prompt->accept median 0.92s p95 2.19s  | release->stop median 0.92s p95 1.28s
+GO     ok 13/13 (95% lower bound 77%)  missed 0  wrong/FP 0  | prompt->accept median 0.95s p95 2.97s  | release->stop median 0.78s p95 1.52s
+LIFT   ok 5/10 (95% lower bound 24%)  missed 3  wrong/FP 2  | prompt->accept median 1.41s p95 1.90s  | release->stop median 1.28s p95 1.42s
+LOWER  ok 9/9 (95% lower bound 70%)  missed 0  wrong/FP 0  | prompt->accept median 1.23s p95 1.73s  | release->stop median 0.81s p95 0.92s
+NONE   ok 9/9 (95% lower bound 70%)  missed 0  wrong/FP 0

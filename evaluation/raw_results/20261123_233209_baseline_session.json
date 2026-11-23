@@ -1,0 +1,40 @@
+{
+  "session": "20261123_233209",
+  "condition": "baseline",
+  "args": {
+    "camera": 1,
+    "serial": null,
+    "guided": true,
+    "reps": 30,
+    "soak": 0.0,
+    "condition": "baseline",
+    "seed": null
+  },
+  "camera_index": 1,
+  "width": 1920.0,
+  "height": 1080.0,
+  "camera_fps_prop": 15.0,
+  "model": "/Users/armaan/Desktop/mediapipe-gesture-test/models/gesture_recognizer.task",
+  "min_score_by_cmd": {
+    "STOP": 0.5,
+    "GO": 0.65,
+    "LIFT": 0.65,
+    "LOWER": 0.65
+  },
+  "min_score_hold": 0.5,
+  "frame_thresholds": {
+    "STOP": 2,
+    "GO": 5,
+    "LIFT": 8,
+    "LOWER": 8
+  },
+  "hold_ms": {
+    "STOP": 350,
+    "GO": 200,
+    "LIFT": 300,
+    "LOWER": 300
+  },
+  "hfov_deg_placeholder": 60,
+  "opencv": "5.0.0",
+  "mediapipe": "1.2.0"
+}

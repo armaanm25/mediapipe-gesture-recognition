@@ -1,0 +1,5 @@
+trial_id,condition,target,outcome,accept_s,wrong_cmd,release_s
+1,baseline,LIFT,missed,,,
+2,baseline,NONE,ok,,,
+3,baseline,NONE,ok,,,
+4,baseline,STOP,missed,,,

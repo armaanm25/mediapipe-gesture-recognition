@@ -1,0 +1,3 @@
+STOP   ok 0/1 (95% lower bound 0%)  missed 1  wrong/FP 0
+LIFT   ok 0/1 (95% lower bound 0%)  missed 1  wrong/FP 0
+NONE   ok 2/2 (95% lower bound 34%)  missed 0  wrong/FP 0
