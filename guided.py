@@ -1,4 +1,4 @@
-# guided.py -- auto-scored guided trials (no video saved, no manual labelling)
+# guided.py -- auto-scored guided trials
 import math, random, statistics as st
 
 def wilson_lower(k, n, z=1.96):
@@ -10,6 +10,7 @@ def wilson_lower(k, n, z=1.96):
 
 class GuidedTest:
     REST_S, HOLD_S, RELEASE_S = 2.0, 3.0, 2.0
+    CLEAN_S, MAX_REST_S = 0.5, 12.0   # hands must be clear this long before a trial starts
     PRETTY = {"STOP": "OPEN PALM", "GO": "POINT UP", "LIFT": "THUMB UP",
               "LOWER": "THUMB DOWN", "NONE": "HANDS DOWN / RELAX"}
 
@@ -25,14 +26,24 @@ class GuidedTest:
         self.phase, self.t0 = "REST", now
         self.accept_t = self.wrong = self.fp = self.release_t = None
         self.releasable = False
+        self.clean_since, self.carry = None, False
 
     def tick(self, now, eff):
         """Call once per frame with the EFFECTIVE command. Returns (phase, target, secs_left)."""
         if self.done: return "DONE", None, 0
         if self.phase == "IDLE": self._start(now)
         dt = now - self.t0
-        if self.phase == "REST" and dt >= self.REST_S:
-            self.phase, self.t0, dt = "HOLD", now, 0.0
+        if self.phase == "REST":
+            # CLEAN-START GATE: no command may be active for CLEAN_S before HOLD begins,
+            # so a gesture lingering from the previous trial can never leak into this one.
+            if eff == "NONE":
+                if self.clean_since is None: self.clean_since = now
+            else:
+                self.clean_since = None
+            clean = self.clean_since is not None and (now - self.clean_since) >= self.CLEAN_S
+            if (dt >= self.REST_S and clean) or dt >= self.MAX_REST_S:
+                self.carry = (eff != "NONE")          # only true if the gate timed out
+                self.phase, self.t0, dt = "HOLD", now, 0.0
         elif self.phase == "HOLD":
             if self.target == "NONE":
                 if eff != "NONE" and self.fp is None: self.fp = eff
@@ -56,7 +67,7 @@ class GuidedTest:
         outcome = ("false_positive" if self.fp else "ok") if t == "NONE" else \
                   ("wrong" if self.wrong else "ok" if self.accept_t is not None else "missed")
         self.rows.append(dict(trial_id=self.trial_id, condition=self.condition, target=t,
-                              outcome=outcome, accept_s=self.accept_t,
+                              outcome=outcome, carryover=self.carry, accept_s=self.accept_t,
                               wrong_cmd=self.wrong or self.fp, release_s=self.release_t))
         if self.queue: self._start(now)
         else: self.done = True

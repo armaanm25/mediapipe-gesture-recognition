@@ -1,0 +1,40 @@
+{
+  "session": "20261203_111035",
+  "condition": "baseline",
+  "args": {
+    "camera": 0,
+    "serial": null,
+    "guided": true,
+    "reps": 30,
+    "soak": 0.0,
+    "condition": "baseline",
+    "seed": null
+  },
+  "camera_index": 0,
+  "width": 640.0,
+  "height": 480.0,
+  "camera_fps_prop": 30.0,
+  "model": "C:\\Users\\adeeb\\Downloads\\mediapipe-gesture-recognition-main\\mediapipe-gesture-recognition-main\\models\\gesture_recognizer.task",
+  "min_score_by_cmd": {
+    "STOP": 0.5,
+    "GO": 0.65,
+    "LIFT": 0.65,
+    "LOWER": 0.65
+  },
+  "min_score_hold": 0.5,
+  "frame_thresholds": {
+    "STOP": 2,
+    "GO": 5,
+    "LIFT": 8,
+    "LOWER": 8
+  },
+  "hold_ms": {
+    "STOP": 350,
+    "GO": 200,
+    "LIFT": 300,
+    "LOWER": 300
+  },
+  "hfov_deg_placeholder": 60,
+  "opencv": "4.12.0",
+  "mediapipe": "0.10.14"
+}

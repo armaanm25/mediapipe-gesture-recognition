@@ -65,6 +65,7 @@ frames_lock = threading.Lock()
 last_flush = 0.0
 SESSION = {"name": "", "condition": ""}
 guide = None                     # GuidedTest when --guided
+SHOW_NEXT = False                # --show-next reveals the next gesture during REST
 
 
 # ============================================================
@@ -339,7 +340,8 @@ def draw_overlay(frame, s, mode_text="MANUAL", prompt=None):
         name = GuidedTest.PRETTY.get(target, target)
         col = COMMAND_COLORS.get(target, COLORS["white"])
         if phase == "REST":
-            draw_label(frame, f"GET READY - NEXT: {name}", (20, h - 55), COLORS["white"], 0.9)
+            msg = "HANDS DOWN - GET READY" + (f" - NEXT: {name}" if SHOW_NEXT else "")
+            draw_label(frame, msg, (20, h - 55), COLORS["yellow"], 0.9)
         elif phase == "HOLD":
             draw_label(frame, f"NOW: {name}  ({left:.1f}s)", (20, h - 55), col, 1.0)
         else:
@@ -360,12 +362,14 @@ def parse_args(argv=None):
     ap.add_argument("--soak", type=float, default=0.0, help="false-positive run, minutes")
     ap.add_argument("--condition", default="baseline")
     ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--show-next", action="store_true", help="reveal the next gesture during REST")
     return ap.parse_args(argv)
 
 
 def main(argv=None):
-    global frames_file, frames_writer, guide, manual_expected
+    global frames_file, frames_writer, guide, manual_expected, SHOW_NEXT
     args = parse_args(argv)
+    SHOW_NEXT = args.show_next
     if not os.path.exists(MODEL):
         raise SystemExit(f"Model not found: {MODEL}")
 
